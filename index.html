@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>International Hub</title>
+  <link rel="stylesheet" href="landing.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&display=swap" rel="stylesheet">
+</head>
+<body class="landing">
+  <aside class="landing-sidebar">
+    <div class="landing-logo">
+      <img src="assets/logo.png" alt="International Hub" />
+      <span>International Hub</span>
+    </div>
+    <div class="landing-login">
+      <input type="text" placeholder="Login (email or username)" id="login-input" />
+      <a href="feed.html" class="btn-primary">International Hub Sign Up</a>
+      <a href="#" class="link-small">Find ID / Password</a>
+      <a href="feed.html" class="btn-secondary">Enter Community</a>
+    </div>
+    <div class="landing-schools">
+      <button type="button" class="schools-trigger" id="schools-trigger">
+        <h3>International schools ▾</h3>
+      </button>
+    </div>
+  </aside>
+  <main class="landing-main">
+    <h1>Connecting Global Students</h1>
+    <p>At International Hub, create the community experience you want together with students from schools around the world.</p>
+    <section class="landing-guidelines">
+      <h2>Community Guidelines</h2>
+      <p>Any inappropriate behavior, including discrimination, hate speech, or violation of privacy, may result in content removal or a ban from the website.</p>
+      <p>Thank you for helping us keep this a safe and supportive community for everyone.</p>
+    </section>
+    <section class="landing-moderation">
+      <h2>Moderation Rules</h2>
+      <ul>
+        <li><strong>Warning</strong> — First violation</li>
+        <li><strong>Temporary mute</strong> — Repeated violations</li>
+        <li><strong>Ban if repeated</strong> — Continued violations after warnings</li>
+      </ul>
+      <div class="landing-report">
+        <button type="button" class="btn-report" id="report-btn">Create a report</button>
+      </div>
+    </section>
+  </main>
+  <div class="modal-overlay" id="schools-modal">
+    <div class="schools-modal">
+      <div class="schools-modal-header">
+        <h2>Find your school</h2>
+        <button type="button" class="modal-close" id="schools-modal-close">&times;</button>
+      </div>
+      <div class="schools-modal-body">
+        <div class="schools-search">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+          <input type="text" placeholder="Search for your school..." id="school-search-input" />
+        </div>
+        <p class="schools-fallback">Can't find your school? <a href="feed.html">Enter Community</a></p>
+        <div class="schools-types">
+          <button type="button" class="school-type-btn active" data-type="all">All</button>
+          <button type="button" class="school-type-btn" data-type="ib">IB World Schools</button>
+          <button type="button" class="school-type-btn" data-type="american">American curriculum</button>
+          <button type="button" class="school-type-btn" data-type="british">British curriculum</button>
+        </div>
+        <ul class="schools-list" id="schools-list">
+          <li data-type="ib" data-name="United World College Singapore" data-location="Singapore" data-img="https://images.unsplash.com/photo-1562774053-701939374585?w=400"><a href="#">United World College Singapore — Singapore</a></li>
+          <li data-type="american" data-name="International School of Beijing" data-location="China" data-img="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=400"><a href="#">International School of Beijing — China</a></li>
+          <li data-type="american" data-name="Shanghai American School" data-location="China" data-img="https://images.unsplash.com/photo-1541339907198-e08756dedf3f?w=400"><a href="#">Shanghai American School — China</a></li>
+          <li data-type="american" data-name="American School of Dubai" data-location="UAE" data-img="https://images.unsplash.com/photo-1580582932707-520aed937b7b?w=400"><a href="#">American School of Dubai — UAE</a></li>
+          <li data-type="american" data-name="Singapore American School" data-location="Singapore" data-img="https://images.unsplash.com/photo-1523240795612-9a054b0db644?w=400"><a href="#">Singapore American School — Singapore</a></li>
+          <li data-type="ib" data-name="International School of Geneva" data-location="Switzerland" data-img="https://images.unsplash.com/photo-1541339907198-e08756dedf3f?w=400"><a href="#">International School of Geneva — Switzerland</a></li>
+          <li data-type="british" data-name="British International School Shanghai" data-location="China" data-img="https://images.unsplash.com/photo-1562774053-701939374585?w=400"><a href="#">British International School Shanghai — China</a></li>
+          <li data-type="ib" data-name="Chadwick International School Songdo" data-location="Korea" data-img="https://images.unsplash.com/photo-1580582932707-520aed937b7b?w=400"><a href="#">Chadwick International School Songdo — Korea</a></li>
+          <li data-type="british" data-name="Branksome Hall Asia" data-location="Korea" data-img="https://images.unsplash.com/photo-1523240795612-9a054b0db644?w=400"><a href="#">Branksome Hall Asia — Korea</a></li>
+          <li data-type="american" data-name="Canadian Academy" data-location="Japan" data-img="https://images.unsplash.com/photo-1562774053-701939374585?w=400"><a href="#">Canadian Academy — Japan</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="verify-modal">
+    <div class="schools-modal">
+      <div class="schools-modal-header">
+        <h2>Verify your school</h2>
+        <button type="button" class="modal-close" id="verify-modal-close">&times;</button>
+      </div>
+      <div class="verify-modal-body">
+        <img id="verify-school-img" src="" alt="" class="verify-school-img" />
+        <p class="verify-school-name" id="verify-school-name"></p>
+        <p class="verify-school-location" id="verify-school-location"></p>
+        <p class="verify-prompt">Is this your school?</p>
+        <div class="verify-actions">
+          <button type="button" class="btn-secondary" id="verify-no">No, go back</button>
+          <button type="button" class="btn-primary" id="verify-yes">Yes, continue</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="signin-modal">
+    <div class="schools-modal">
+      <div class="schools-modal-header">
+        <h2>Sign in</h2>
+        <button type="button" class="modal-close" id="signin-modal-close">&times;</button>
+      </div>
+      <div class="signin-modal-body">
+        <p class="signin-message" id="signin-message">Sign in to join your school community</p>
+        <div id="signin-actions">
+          <button type="button" class="btn-google" id="signin-google">
+            <svg width="18" height="18" viewBox="0 0 18 18"><path fill="#4285F4" d="M16.51 8H8.98v3h4.3c-.18 1-.74 1.48-1.6 2.04v2.01h2.6a7.8 7.8 0 0 0 2.38-5.88c0-.57-.05-.66-.15-1.18z"/><path fill="#34A853" d="M8.98 17c2.16 0 3.97-.72 5.3-1.94l-2.6-2a4.8 4.8 0 0 1-7.18-2.54H1.83v2.07A8 8 0 0 0 8.98 17z"/><path fill="#FBBC05" d="M4.5 10.52a4.8 4.8 0 0 1 0-3.04V5.41H1.83a8 8 0 0 0 0 7.18l2.67-2.07z"/><path fill="#EA4335" d="M8.98 4.18c1.17 0 2.23.4 3.06 1.2l2.3-2.3A8 8 0 0 0 1.83 5.4L4.5 7.49a4.77 4.77 0 0 1 4.48-3.3z"/></svg>
+            Sign in with Google
+          </button>
+        </div>
+        <div id="signin-loading" class="signin-loading hidden">
+          <div class="spinner"></div>
+          <p>Signing you in...</p>
+        </div>
+        <p class="signin-verify-note">We'll send a verification link to your email to confirm your account.</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
+  <script src="landing.js"></script>
+</body>
+</html>

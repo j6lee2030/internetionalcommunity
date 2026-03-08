@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>International Hub — Community</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <nav class="nav-links">
+        <a href="index.html" class="nav-link">Home</a>
+        <button type="button" class="nav-link active" data-view="feed">Feed</button>
+        <button type="button" class="nav-link" data-view="saved">Saved</button>
+      </nav>
+      <div class="header-right">
+        <div class="channels-dropdown">
+          <button type="button" class="channels-btn" id="channels-btn">Browse channels ▾</button>
+          <div class="channels-menu" id="channels-menu">
+            <a href="feed.html?channel=events">Event planning channel</a>
+            <a href="feed.html?channel=clubs">Club promotion</a>
+            <a href="feed.html?channel=study">Study groups</a>
+            <a href="feed.html?channel=cultural">Cultural exchange events</a>
+          </div>
+        </div>
+        <button type="button" class="profile-btn" id="profile-btn" title="My profile">
+          <img class="profile-avatar" id="header-avatar" src="" alt="" />
+          <svg class="profile-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 4-6 8-6s8 2 8 6"/></svg>
+        </button>
+        <a href="index.html" class="logo-wrap"><img src="assets/logo.png" alt="International Hub" class="logo-img" /></a>
+      </div>
+    </div>
+  </header>
+
+  <div class="modal-overlay" id="profile-modal">
+    <div class="modal">
+      <div class="modal-header">
+        <h2>My profile</h2>
+        <button type="button" class="modal-close" id="profile-close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="profile-field">
+          <label>Profile image</label>
+          <div class="profile-image-row">
+            <div class="avatar-wrap">
+              <img class="profile-preview" id="profile-preview" src="" alt="" />
+              <div class="avatar-placeholder" id="avatar-placeholder">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 4-6 8-6s8 2 8 6"/></svg>
+              </div>
+            </div>
+            <label class="upload-link"><input type="file" accept="image/*" id="avatar-input" hidden />Upload</label>
+          </div>
+        </div>
+        <div class="profile-field">
+          <label>Nickname</label>
+          <input type="text" id="profile-nickname" placeholder="Your display name" />
+        </div>
+        <div class="profile-field">
+          <label>School</label>
+          <input type="text" id="profile-school" placeholder="Enter your school name" />
+          <p class="field-warning">*Warning: If your school name is written as a joke, you will get banned.</p>
+        </div>
+        <div class="profile-field">
+          <label>User ID</label>
+          <input type="text" id="profile-userid" readonly />
+        </div>
+        <div class="profile-field profile-toggle-row">
+          <label>Post anonymously</label>
+          <button type="button" class="toggle" id="anonymous-toggle" role="switch" aria-checked="false">
+            <span class="toggle-knob"></span>
+          </button>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn-secondary" id="profile-cancel">Cancel</button>
+        <button type="button" class="btn-primary" id="profile-save">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="post-modal">
+    <div class="modal modal-post">
+      <div class="modal-header">
+        <h2>Post</h2>
+        <button type="button" class="modal-close" id="post-modal-close">&times;</button>
+      </div>
+      <div class="modal-body" id="post-modal-body"></div>
+    </div>
+  </div>
+
+  <main>
+    <section class="create-post">
+      <textarea id="post-input" placeholder="What's on your mind? Share something with the community..." rows="3"></textarea>
+      <button id="post-btn">Post</button>
+    </section>
+
+    <section class="feed" id="feed">
+      <!-- Posts render here -->
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
